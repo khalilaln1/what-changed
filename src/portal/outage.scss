@@ -1,0 +1,31 @@
+.outages {
+  max-width: 720px;
+  margin: 32px auto;
+
+  h1 { font-size: 28px; margin-bottom: 16px; }
+  h2 { font-size: 18px; margin: 32px 0 12px; }
+
+  .summary {
+    padding: 16px;
+    border-radius: 6px;
+    font-size: 16px;
+    .fa { margin-right: 8px; }
+    &.bad { background: #fdecea; color: #8a1c12; }
+    &.good { background: #e6f4ea; color: #1b5e20; }
+  }
+
+  .service {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding: 16px;
+    margin-bottom: 8px;
+    background: #fff;
+    border: 1px solid #d5dadd;
+    border-left-width: 6px;
+    border-radius: 6px;
+    &.bad { border-left-color: #c62828; }
+    &.good { border-left-color: #2e7d32; }
+  }
+}

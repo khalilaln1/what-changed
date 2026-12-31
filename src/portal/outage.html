@@ -1,0 +1,31 @@
+<div class="outages">
+  <h1>Service status</h1>
+
+  <div role="status">
+    <p class="summary bad" ng-if="c.data.down.length">
+      <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+      We know about the problem and our team is working on it. You do not need to call support.
+    </p>
+    <p class="summary good" ng-if="!c.data.down.length">
+      <i class="fa fa-check-circle" aria-hidden="true"></i>
+      All monitored services work.
+    </p>
+  </div>
+
+  <ul class="list-unstyled" ng-if="c.data.down.length">
+    <li class="service bad" ng-repeat="service in c.data.down track by service.id">
+      <strong>{{::service.name}}</strong>
+      <span>Down for {{service.time}}</span>
+    </li>
+  </ul>
+
+  <div ng-if="c.data.repaired.length">
+    <h2>Repaired in the last 24 hours</h2>
+    <ul class="list-unstyled">
+      <li class="service good" ng-repeat="service in c.data.repaired track by service.id">
+        <strong>{{::service.name}}</strong>
+        <span>Repaired {{service.time}} ago</span>
+      </li>
+    </ul>
+  </div>
+</div>
