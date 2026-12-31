@@ -1,0 +1,22 @@
+{
+    "name": "what-changed",
+    "version": "0.0.1",
+    "description": "Finds the change that may have caused an incident, and says why",
+    "license": "UNLICENSED",
+    "imports": {
+        "#now:*": "./@types/servicenow/fluent/*/index.js"
+    },
+    "scripts": {
+        "test": "node --test test/scoring.test.mjs test/decision.test.mjs test/alarm.test.mjs",
+        "demo:site": "node tools/demo-website.mjs",
+        "demo:monitor": "node tools/monitor.mjs",
+        "build": "now-sdk build",
+        "deploy": "now-sdk install",
+        "transform": "now-sdk transform",
+        "types": "now-sdk dependencies"
+    },
+    "devDependencies": {
+        "@servicenow/sdk": "4.15.0",
+        "@servicenow/glide": "27.0.5"
+    }
+}
